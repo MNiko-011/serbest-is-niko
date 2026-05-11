@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İnternet Texnologiyasının Əsas Xidmət Elementləri</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020810;
+    --bg2: #040d18;
+    --surface: #081422;
+    --surface2: #0e1f32;
+    --border: #152840;
+    --border2: #1e3a55;
+    --accent1: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7fff6b;
+    --accent4: #d966ff;
+    --text: #cce4f7;
+    --muted: #4e7290;
+    --glow1: rgba(0,212,255,0.15);
+    --glow2: rgba(255,107,53,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── LAYERED BACKGROUND ── */
+
+  /* Layer 1: deep radial gradient base */
+  .bg-base {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 120% 80% at 15% 10%, rgba(0,80,140,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 70% at 85% 90%, rgba(60,0,100,0.30) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,30,60,0.5) 0%, transparent 70%),
+      linear-gradient(160deg, #020810 0%, #040d18 40%, #030b16 70%, #020608 100%);
+    pointer-events: none;
+  }
+
+  /* Layer 2: fine grid */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.035) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+  }
+
+  /* Layer 3: larger accent grid */
+  .bg-grid2 {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.07) 1px, transparent 1px);
+    background-size: 250px 250px;
+    pointer-events: none;
+  }
+
+  /* Layer 4: scanlines */
+  .bg-scan {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.07) 3px,
+      rgba(0,0,0,0.07) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Layer 5: noise vignette */
+  .bg-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(ellipse 90% 90% at 50% 50%, transparent 50%, rgba(0,0,0,0.65) 100%);
+    pointer-events: none;
+  }
+
+  /* Animated floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,180,255,0.22) 0%, transparent 70%);
+    top: -250px; right: -200px;
+    animation: orbFloat1 18s ease-in-out infinite;
+  }
+  .orb2 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,80,30,0.18) 0%, transparent 70%);
+    bottom: -200px; left: -150px;
+    animation: orbFloat2 22s ease-in-out infinite;
+  }
+  .orb3 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(150,0,255,0.15) 0%, transparent 70%);
+    top: 40%; left: 30%;
+    animation: orbFloat3 28s ease-in-out infinite;
+  }
+  .orb4 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,255,180,0.10) 0%, transparent 70%);
+    top: 65%; right: 15%;
+    animation: orbFloat1 20s ease-in-out infinite reverse;
+  }
+
+  @keyframes orbFloat1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(-60px, 80px) scale(1.1); }
+    66% { transform: translate(40px, -50px) scale(0.95); }
+  }
+  @keyframes orbFloat2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    40% { transform: translate(80px, -60px) scale(1.08); }
+    70% { transform: translate(-40px, 40px) scale(0.97); }
+  }
+  @keyframes orbFloat3 {
+    0%,100% { transform: translate(0,0) scale(1); opacity: 0.6; }
+    50% { transform: translate(100px, -80px) scale(1.15); opacity: 1; }
+  }
+
+  /* Moving particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--accent1);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particleDrift var(--dur, 12s) var(--delay, 0s) linear infinite;
+  }
+  .particle:nth-child(even) { background: var(--accent4); }
+  .particle:nth-child(3n)   { background: var(--accent3); width: 1px; height: 1px; }
+
+  @keyframes particleDrift {
+    0%   { opacity: 0; transform: translateY(100vh) translateX(0); }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(-10vh) translateX(var(--drift, 40px)); }
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .wrapper {
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── HERO ── */
+  header {
+    padding: 100px 48px 70px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    border: 1px solid var(--accent1);
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(0,212,255,0); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  h1 span.line1 { display: block; color: var(--text); }
+  h1 span.line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 540px;
+    margin: 0 auto 48px;
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto 80px;
+    max-width: 500px;
+    position: relative;
+    z-index: 10;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent1));
+  }
+  .divider::after { background: linear-gradient(90deg, var(--accent1), transparent); }
+  .divider span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--accent1);
+  }
+
+  /* ── ACCORDION ── */
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 60px;
+  }
+
+  .acc-item {
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--surface), var(--surface2));
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .acc-item.open { border-color: var(--item-accent, var(--accent1)); }
+  .acc-item:hover { border-color: color-mix(in srgb, var(--item-accent, var(--accent1)) 60%, transparent); }
+
+  .acc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .acc-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--item-accent, var(--accent1));
+    transform: scaleY(0);
+    transition: transform 0.35s ease;
+  }
+  .acc-item.open .acc-header::before { transform: scaleY(1); }
+  .acc-header:hover { background: rgba(255,255,255,0.025); }
+
+  .acc-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .acc-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    min-width: 24px;
+    opacity: 0.7;
+  }
+
+  .acc-icon { font-size: 20px; flex-shrink: 0; }
+
+  .acc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .acc-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .acc-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--item-accent, var(--accent1));
+    border: 1px solid currentColor;
+    padding: 4px 10px;
+    opacity: 0.7;
+  }
+
+  .acc-arrow {
+    font-size: 16px;
+    color: var(--muted);
+    transition: transform 0.35s ease, color 0.2s;
+    display: inline-block;
+  }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); color: var(--item-accent, var(--accent1)); }
+
+  /* accordion body */
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+  .acc-item.open .acc-body { max-height: 400px; }
+
+  .acc-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    padding: 28px 32px 32px 32px;
+    border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.2);
+    align-items: start;
+  }
+
+  .acc-desc p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .acc-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    min-width: 280px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+  }
+
+  .meta-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .meta-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--item-accent, var(--accent1));
+    font-weight: 700;
+  }
+
+  /* ── PROTO GRID ── */
+  .proto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 3px;
+    margin-bottom: 100px;
+  }
+
+  .proto-card {
+    background: linear-gradient(135deg, var(--surface), var(--surface2));
+    border: 1px solid var(--border);
+    padding: 28px 28px 24px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .proto-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--pc, var(--accent1));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .proto-card:hover {
+    border-color: var(--pc, var(--accent1));
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 20px color-mix(in srgb, var(--pc, var(--accent1)) 15%, transparent);
+  }
+  .proto-card:hover::after { transform: scaleX(1); }
+
+  .pc-top {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pc-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--pc, var(--accent1));
+    letter-spacing: -1px;
+  }
+  .pc-port {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .pc-full {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .pc-arrow {
+    font-size: 18px;
+    color: var(--pc, var(--accent1));
+    opacity: 0.5;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .proto-card:hover .pc-arrow { opacity: 1; transform: translateX(4px); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal-box {
+    background: linear-gradient(135deg, #0c1a2a 0%, #0f2035 100%);
+    border: 1px solid var(--border2);
+    max-width: 520px;
+    width: 100%;
+    padding: 44px 44px 40px;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 60px rgba(0,212,255,0.06);
+    transform: translateY(30px) scale(0.97);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .modal-overlay.active .modal-box {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 18px; right: 20px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .modal-close:hover { border-color: var(--accent1); color: var(--accent1); }
+
+  .modal-badge {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--modal-color, var(--accent1));
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .modal-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    color: var(--modal-color, var(--accent1));
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .modal-fullname {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+  }
+
+  .modal-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--modal-color, var(--accent1)), transparent);
+    margin-bottom: 28px;
+    opacity: 0.4;
+  }
+
+  .modal-rows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .modal-row {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  .modal-row-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .modal-row-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--modal-color, var(--accent1));
+  }
+
+  .modal-desc {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 50px 48px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(to top, rgba(0,10,20,0.8), transparent);
+  }
+
+  footer p {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header { animation: fadeUp 0.9s ease forwards; }
+
+  .acc-item {
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+  .acc-item:nth-child(1) { animation-delay: 0.05s; }
+  .acc-item:nth-child(2) { animation-delay: 0.12s; }
+  .acc-item:nth-child(3) { animation-delay: 0.19s; }
+  .acc-item:nth-child(4) { animation-delay: 0.26s; }
+  .acc-item:nth-child(5) { animation-delay: 0.33s; }
+  .acc-item:nth-child(6) { animation-delay: 0.40s; }
+  .acc-item:nth-child(7) { animation-delay: 0.47s; }
+  .acc-item:nth-child(8) { animation-delay: 0.54s; }
+
+  /* horizontal scroll glow line at top */
+  .top-line {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent1) 40%, var(--accent4) 60%, transparent 100%);
+    z-index: 100;
+    animation: shimmer 4s linear infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg-base"></div>
+<div class="bg-grid"></div>
+<div class="bg-grid2"></div>
+<div class="bg-scan"></div>
+<div class="bg-vignette"></div>
+
+<!-- Animated orbs -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="orb orb4"></div>
+
+<!-- Floating particles -->
+<div class="particles">
+  <div class="particle" style="left:5%;  --dur:14s; --delay:0s;  --drift:30px;"></div>
+  <div class="particle" style="left:12%; --dur:18s; --delay:2s;  --drift:-20px;"></div>
+  <div class="particle" style="left:20%; --dur:11s; --delay:5s;  --drift:50px;"></div>
+  <div class="particle" style="left:30%; --dur:16s; --delay:1s;  --drift:-40px;"></div>
+  <div class="particle" style="left:42%; --dur:13s; --delay:7s;  --drift:25px;"></div>
+  <div class="particle" style="left:55%; --dur:20s; --delay:3s;  --drift:-30px;"></div>
+  <div class="particle" style="left:65%; --dur:15s; --delay:9s;  --drift:60px;"></div>
+  <div class="particle" style="left:74%; --dur:12s; --delay:4s;  --drift:-50px;"></div>
+  <div class="particle" style="left:82%; --dur:17s; --delay:6s;  --drift:20px;"></div>
+  <div class="particle" style="left:90%; --dur:10s; --delay:0.5s;--drift:-35px;"></div>
+  <div class="particle" style="left:95%; --dur:19s; --delay:8s;  --drift:10px;"></div>
+  <div class="particle" style="left:48%; --dur:22s; --delay:11s; --drift:-60px;"></div>
+</div>
+
+<!-- Top shimmer line -->
+<div class="top-line"></div>
+
+<header>
+  <div class="badge">Texnologiya Bələdçisi</div>
+  <h1>
+    <span class="line1">İnternet Texnologiyasının</span>
+    <span class="line2">Əsas Xidmət Elementləri</span>
+  </h1>
+  <p class="subtitle">
+    Müasir internetin arxitekturasını, protokollarını və xidmət komponentlərini öyrənin — infrastrukturdan istifadəçi tərəfinə qədər hər şey.
+  </p>
+</header>
+
+<div class="wrapper">
+
+  <div class="divider"><span>// SERVİS ELEMENTLƏRİ</span></div>
+
+  <!-- ACCORDION CARDS -->
+  <div class="accordion">
+
+    <div class="acc-item" data-accent="#00d4ff">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">01</span>
+          <span class="acc-icon">🌐</span>
+          <span class="acc-title">WWW — Dünya Geniş Şəbəkəsi</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">HTTP / HTTPS</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>World Wide Web HTML, CSS və JavaScript-dən istifadə edərək istifadəçilərə veb səhifələrə giriş imkanı verən hipermətn informasiya sistemidir. Brauzer vasitəsilə resurslar URL ünvanı ilə müəyyənləşdirilir.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Protokol</span><span class="meta-val">HTTP / HTTPS</span></div>
+            <div class="meta-item"><span class="meta-label">Port</span><span class="meta-val">80 / 443</span></div>
+            <div class="meta-item"><span class="meta-label">Növ</span><span class="meta-val">Tətbiq Qatı</span></div>
+            <div class="meta-item"><span class="meta-label">Şifrələmə</span><span class="meta-val">TLS / SSL</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" data-accent="#ff6b35">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">02</span>
+          <span class="acc-icon">📧</span>
+          <span class="acc-title">E-Poçt Xidməti</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">SMTP / IMAP</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>Elektron poçt xidməti istifadəçilər arasında mesaj mübadiləsini təmin edir. SMTP göndərmə üçün, POP3 və IMAP isə mesajların alınması və idarə olunması üçün istifadə olunur. SSL/TLS şifrələməsi məlumatları qoruyur.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Göndərmə</span><span class="meta-val">SMTP 25/587</span></div>
+            <div class="meta-item"><span class="meta-label">Qəbul</span><span class="meta-val">IMAP 993</span></div>
+            <div class="meta-item"><span class="meta-label">Köhnə</span><span class="meta-val">POP3 110</span></div>
+            <div class="meta-item"><span class="meta-label">Şifrə</span><span class="meta-val">TLS / STARTTLS</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" data-accent="#7fff6b">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">03</span>
+          <span class="acc-icon">📁</span>
+          <span class="acc-title">FTP — Fayl Ötürmə Protokolu</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">FTP / SFTP</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>File Transfer Protocol server ilə müştəri arasında fayl ötürmə xidmətini həyata keçirir. SFTP və FTPS versiyaları şifrələnmiş əlaqə təmin edir. Böyük həcmli faylların paylaşılmasında geniş istifadə olunur.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Əmr Port</span><span class="meta-val">21</span></div>
+            <div class="meta-item"><span class="meta-label">Data Port</span><span class="meta-val">20</span></div>
+            <div class="meta-item"><span class="meta-label">Təhlükəsiz</span><span class="meta-val">SFTP / FTPS</span></div>
+            <div class="meta-item"><span class="meta-label">SFTP Port</span><span class="meta-val">22</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" data-accent="#d966ff">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">04</span>
+          <span class="acc-icon">🔍</span>
+          <span class="acc-title">DNS — Domen Ad Sistemi</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">UDP / TCP 53</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>Domain Name System insan oxunaqlı domen adlarını (məs. google.com) rəqəmsal IP ünvanlara çevirir. DNS serverlər iyerarxik quruluşda işləyir: kök, TLD (üst səviyyə) və adi nameserverlər.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Port</span><span class="meta-val">53 (UDP/TCP)</span></div>
+            <div class="meta-item"><span class="meta-label">Qeyd növü</span><span class="meta-val">A, AAAA, MX, CNAME</span></div>
+            <div class="meta-item"><span class="meta-label">Təhlükəsiz</span><span class="meta-val">DNSSEC</span></div>
+            <div class="meta-item"><span class="meta-label">Qatı</span><span class="meta-val">Tətbiq</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" data-accent="#ffcc00">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">05</span>
+          <span class="acc-icon">💬</span>
+          <span class="acc-title">Ani Mesajlaşma və VoIP</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">SIP / WebRTC</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>Real vaxtlı mətn, audio və video kommunikasiyasını təmin edən xidmətlər WebSocket, SIP və RTP protokollarından istifadə edir. VoIP (Voice over IP) səsli zəngləri internet üzərindən ötürür.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Zəng</span><span class="meta-val">SIP 5060/5061</span></div>
+            <div class="meta-item"><span class="meta-label">Media</span><span class="meta-val">RTP / SRTP</span></div>
+            <div class="meta-item"><span class="meta-label">Brauzer</span><span class="meta-val">WebRTC</span></div>
+            <div class="meta-item"><span class="meta-label">Mesaj</span><span class="meta-val">WebSocket</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" data-accent="#ff3d71">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">06</span>
+          <span class="acc-icon">🔐</span>
+          <span class="acc-title">VPN — Virtual Özəl Şəbəkə</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">IPSec / OpenVPN</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>Virtual Private Network istifadəçinin internet trafikini şifrələyərək özəl server üzərindən ötürür. IPSec, OpenVPN və WireGuard protokolları məlumat məxfiliyini və anonimliyi qoruyur.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Protokol</span><span class="meta-val">IPSec / IKEv2</span></div>
+            <div class="meta-item"><span class="meta-label">Port</span><span class="meta-val">UDP 1194 / 51820</span></div>
+            <div class="meta-item"><span class="meta-label">Müasir</span><span class="meta-val">WireGuard</span></div>
+            <div class="meta-item"><span class="meta-label">Şifrə</span><span class="meta-val">AES-256</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" data-accent="#00e5c8">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">07</span>
+          <span class="acc-icon">☁️</span>
+          <span class="acc-title">Bulud Hesablama Xidmətləri</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">REST / API</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>IaaS, PaaS və SaaS modelləri üzrə təqdim olunan bulud xidmətləri distant serverlərdə hesablama gücü, yaddaş və tətbiq xidmətləri təklif edir. REST API-lər vasitəsilə resurslar dinamik idarə olunur.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Model</span><span class="meta-val">IaaS / PaaS / SaaS</span></div>
+            <div class="meta-item"><span class="meta-label">Protokol</span><span class="meta-val">HTTPS / REST</span></div>
+            <div class="meta-item"><span class="meta-label">Sürətli</span><span class="meta-val">gRPC</span></div>
+            <div class="meta-item"><span class="meta-label">Format</span><span class="meta-val">JSON / XML</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" data-accent="#ff9f43">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-left">
+          <span class="acc-num">08</span>
+          <span class="acc-icon">🛡️</span>
+          <span class="acc-title">Firewall və Şəbəkə Təhlükəsizliyi</span>
+        </div>
+        <div class="acc-right">
+          <span class="acc-tag">IDS / IPS / WAF</span>
+          <span class="acc-arrow">▾</span>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="acc-desc">
+            <p>Şəbəkəyə icazəsiz girişi bloklayan firewall sistemləri paket filtrasyonu, dövlətli yoxlama (stateful inspection) və tətbiq səviyyəli analiz metodlarından istifadə edir. IDS/IPS sistemləri müdaxilələri aşkar edir.</p>
+          </div>
+          <div class="acc-meta">
+            <div class="meta-item"><span class="meta-label">Aşkarlama</span><span class="meta-val">IDS / IPS</span></div>
+            <div class="meta-item"><span class="meta-label">Veb Qoruma</span><span class="meta-val">WAF</span></div>
+            <div class="meta-item"><span class="meta-label">Metod</span><span class="meta-val">Stateful Inspection</span></div>
+            <div class="meta-item"><span class="meta-label">Qat</span><span class="meta-val">L3 / L4 / L7</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /accordion -->
+
+  <!-- PROTOCOL SECTION -->
+  <div class="divider" style="margin-top:80px;"><span>// PROTOKOL SXEMİ</span></div>
+  <div class="section-title">Protokol Sxemi</div>
+  <p class="section-sub">// ƏSAS İNTERNET PROTOKOLLARI — TƏFSİLAT ÜÇÜN KLIKLƏYIN</p>
+
+  <div class="proto-grid">
+
+    <div class="proto-card" onclick="openModal('http')" style="--pc:#00d4ff">
+      <div class="pc-top"><span class="pc-name">HTTP</span><span class="pc-port">:80</span></div>
+      <div class="pc-full">HyperText Transfer Protocol</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+    <div class="proto-card" onclick="openModal('https')" style="--pc:#7fff6b">
+      <div class="pc-top"><span class="pc-name">HTTPS</span><span class="pc-port">:443</span></div>
+      <div class="pc-full">HTTP Secure</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+    <div class="proto-card" onclick="openModal('smtp')" style="--pc:#ff6b35">
+      <div class="pc-top"><span class="pc-name">SMTP</span><span class="pc-port">:587</span></div>
+      <div class="pc-full">Simple Mail Transfer Protocol</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+    <div class="proto-card" onclick="openModal('dns')" style="--pc:#d966ff">
+      <div class="pc-top"><span class="pc-name">DNS</span><span class="pc-port">:53</span></div>
+      <div class="pc-full">Domain Name System</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+    <div class="proto-card" onclick="openModal('ftp')" style="--pc:#ffcc00">
+      <div class="pc-top"><span class="pc-name">FTP</span><span class="pc-port">:21</span></div>
+      <div class="pc-full">File Transfer Protocol</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+    <div class="proto-card" onclick="openModal('ssh')" style="--pc:#ff3d71">
+      <div class="pc-top"><span class="pc-name">SSH</span><span class="pc-port">:22</span></div>
+      <div class="pc-full">Secure Shell</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+    <div class="proto-card" onclick="openModal('dhcp')" style="--pc:#00e5c8">
+      <div class="pc-top"><span class="pc-name">DHCP</span><span class="pc-port">:67</span></div>
+      <div class="pc-full">Dynamic Host Config Protocol</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+    <div class="proto-card" onclick="openModal('tcp')" style="--pc:#ff9f43">
+      <div class="pc-top"><span class="pc-name">TCP/IP</span><span class="pc-port">core</span></div>
+      <div class="pc-full">Transmission Control Protocol</div>
+      <div class="pc-arrow">→</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-badge" id="modalBadge"></div>
+    <div class="modal-name" id="modalName"></div>
+    <div class="modal-fullname" id="modalFullname"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-rows" id="modalRows"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 &nbsp;·&nbsp; İnternet Texnologiyası Bələdçisi &nbsp;·&nbsp; Bütün hüquqlar qorunur</p>
+</footer>
+
+<script>
+  // ── ACCORDION ──
+  document.querySelectorAll('.acc-item').forEach(item => {
+    const accent = item.dataset.accent || '#00d4ff';
+    item.style.setProperty('--item-accent', accent);
+  });
+
+  function toggleAcc(header) {
+    const item = header.closest('.acc-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ── MODAL DATA ──
+  const protos = {
+    http:  { name:'HTTP',   full:'HyperText Transfer Protocol', color:'#00d4ff',
+             rows:[{l:'Port',v:'80'},{l:'Qat',v:'Tətbiq'},{l:'Nəql',v:'TCP'},{l:'Vəziyyət',v:'Şifrəsiz'}],
+             desc:'HTTP veb brauzerlər ilə serverlər arasında hipermətn məlumatlarının ötürülməsini təmin edir. Sorğu-cavab modelinə əsaslanır. Məlumatlar açıq ötürüldüyü üçün təhlükəlidir — bu səbəbdən HTTPS ilə əvəz olunur.' },
+    https: { name:'HTTPS',  full:'HTTP Secure',                  color:'#7fff6b',
+             rows:[{l:'Port',v:'443'},{l:'Şifrə',v:'TLS 1.3'},{l:'Sertifikat',v:'X.509'},{l:'Vəziyyət',v:'Standart'}],
+             desc:'HTTPS, HTTP üzərinə TLS/SSL şifrələmə qatı əlavə edir. Bütün trafikin şifrələnməsini, server autentifikasiyasını və məlumat bütövlüyünü təmin edir. Müasir internetin əsas güvənlik protokoludur.' },
+    smtp:  { name:'SMTP',   full:'Simple Mail Transfer Protocol',color:'#ff6b35',
+             rows:[{l:'Port (açıq)',v:'25'},{l:'Port (TLS)',v:'587'},{l:'Qat',v:'Tətbiq'},{l:'Istiqamət',v:'Göndərmə'}],
+             desc:'SMTP e-poçt serverlər arasında mesajların göndərilməsini idarə edir. Yalnız göndərmə üçündür — almaq üçün IMAP və ya POP3 lazımdır. STARTTLS ilə şifrəli göndərmə dəstəklənir.' },
+    dns:   { name:'DNS',    full:'Domain Name System',           color:'#d966ff',
+             rows:[{l:'Port',v:'53 UDP/TCP'},{l:'Qeydlər',v:'A, AAAA, MX'},{l:'Təhlükəsiz',v:'DNSSEC'},{l:'Növ',v:'İyerarxik'}],
+             desc:'DNS domen adlarını (google.com) rəqəmsal IP ünvanlara çevirir. Kök serverlər, TLD serverləri və avtoritar nameserverlər birlikdə iyerarxik sistem qurur. DNSSEC sahib doğrulaması əlavə edir.' },
+    ftp:   { name:'FTP',    full:'File Transfer Protocol',       color:'#ffcc00',
+             rows:[{l:'Əmr',v:'21'},{l:'Data',v:'20'},{l:'Təhlükəsiz',v:'SFTP :22'},{l:'Şifrəli',v:'FTPS :990'}],
+             desc:'FTP server ilə müştəri arasında faylların ötürülməsini təmin edir. Aktiv və passiv rejimlər mövcuddur. SFTP SSH protokolundan, FTPS isə TLS-dən istifadə edərək təhlükəsiz versiyaları təqdim edir.' },
+    ssh:   { name:'SSH',    full:'Secure Shell',                  color:'#ff3d71',
+             rows:[{l:'Port',v:'22'},{l:'Şifrə',v:'AES / ChaCha20'},{l:'Auth',v:'Açar / Parol'},{l:'Tunnel',v:'Dəstəklənir'}],
+             desc:'SSH uzaq serverlərə şifrəli terminal əlaqəsi yaradır. Açar cütü ilə autentifikasiya standart hesab edilir. Port yönləndirmə, fayl ötürmə (SCP/SFTP) və tunel xüsusiyyətlərini dəstəkləyir.' },
+    dhcp:  { name:'DHCP',   full:'Dynamic Host Config Protocol', color:'#00e5c8',
+             rows:[{l:'Server Port',v:'67'},{l:'Müştəri Port',v:'68'},{l:'Nəql',v:'UDP'},{l:'İcare müddəti',v:'Dəyişkən'}],
+             desc:'DHCP şəbəkəyə qoşulan qurğulara avtomatik olaraq IP ünvan, subnet maskası, gateway və DNS məlumatları təyin edir. DORA prosesi (Discover, Offer, Request, Acknowledge) vasitəsilə işləyir.' },
+    tcp:   { name:'TCP/IP', full:'Transmission Control Protocol',color:'#ff9f43',
+             rows:[{l:'Model',v:'4 Qatlı'},{l:'Etibarlılıq',v:'ACK / SEQ'},{l:'Axın',v:'3-Yollu Əlaqə'},{l:'Sifariş',v:'Zəmanətli'}],
+             desc:'TCP/IP internetin əsas protokol dəstidir. TCP etibarlı, sıralı məlumat çatdırılmasını; IP isə paketlərin şəbəkələr arası marşrutlaşdırılmasını təmin edir. Üç mərhələli əlaqə (SYN→SYN-ACK→ACK) ilə başlayır.' },
+  };
+
+  function openModal(key) {
+    const d = protos[key];
+    if (!d) return;
+    document.documentElement.style.setProperty('--modal-color', d.color);
+    document.getElementById('modalBadge').textContent   = '// PROTOKOL TƏFSİLATI';
+    document.getElementById('modalName').textContent    = d.name;
+    document.getElementById('modalFullname').textContent = d.full;
+    document.getElementById('modalRows').innerHTML = d.rows.map(r =>
+      `<div class="modal-row"><div class="modal-row-label">${r.l}</div><div class="modal-row-val">${r.v}</div></div>`
+    ).join('');
+    document.getElementById('modalDesc').textContent = d.desc;
+    document.getElementById('modalBox').style.borderColor = d.color + '55';
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
